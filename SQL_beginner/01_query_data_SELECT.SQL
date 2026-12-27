@@ -182,3 +182,95 @@ INSERT INTO sales.ordersarchive VALUES
     (6, 104, 3, 5, '2024-05-05', '2024-05-10', 'Delivered', '543 Belmont Rd.', '3768 Door Way', 2, 50, '2024-05-07 13:22:05'),
     (6, 101, 3, 5, '2024-05-05', '2024-05-10', 'Delivered', '543 Belmont Rd.', '3768 Door Way', 2, 50, '2024-05-12 20:36:55'),
     (7, 102, 3, 5, '2024-06-15', '2024-06-20', 'Shipped', '111 Main St', '222 Billing St', 0, 60, '2024-06-16 23:25:15');
+
+
+
+
+select * from customers;
+
+-- retrive each customer name, country and score
+select first_name , country, score from customers;
+
+-- where 
+
+
+-- retrive coutomers with a score not equal to 0
+
+select first_name, score from customers
+where score != 0;
+
+-- retrive customers form germany
+
+select first_name, country from customers
+where country = 'Germany';
+
+-- "order by"
+
+-- retrive all customers and sort the result by the highest score first
+
+select * from customers
+order by score desc;
+
+-- retrive all customers and sort the result by the lowest score first
+
+select * from customers
+order by score asc;
+
+-- nested (order by)
+
+-- retrive all customers and sort the results by the country and then by the highest score
+
+select * from customers
+order by country asc, score desc;
+
+
+-- group by : combine rows with the same value aggregates a column by another colomn : total score by country
+
+
+-- find the total score for each country
+
+select country, sum(score) as total_sum from customers 
+group by country
+order by total_sum desc;
+
+
+-- find the total score and total numbers of customers for each country
+
+select country , sum(score) as total_score, count(first_name) as total_customers
+from customers
+group by country
+order by total_score desc;
+
+
+-- "having" : use for fillter after the group by(aggregation) normaly use the where cluase
+
+-- "where is used and work before the group by (aggregation) and after we use "having" clause"
+
+
+/* find the avgerage score for each country cosidering only
+customers with a score not equal to 0 and reurn only those 
+countries with and average score grater than 430
+*/
+
+select country , avg(score) as avg_score from customers
+where score !=0
+group by country
+having avg(score) > 430
+order by avg_score desc;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
