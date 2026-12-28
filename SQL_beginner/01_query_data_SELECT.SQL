@@ -1,4 +1,4 @@
-DROP DATABASE IF EXISTS "MyDatabase";
+ DROP DATABASE IF EXISTS "MyDatabase";
 CREATE DATABASE "MyDatabase";
 -- ======================================================
 -- Table: customers
