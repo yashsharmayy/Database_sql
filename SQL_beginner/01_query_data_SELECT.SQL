@@ -260,17 +260,30 @@ order by avg_score desc;
 
 
 
+-- "distinct"
+-- retrun unique list of all countries
+
+select distinct country from customers;
 
 
+-- "limit"
+select * from customers limit 3;
+
+-- retrive the top 3 customers with the highest scores
+select first_name , country, score from customers 
+order by score desc limit 3;
 
 
+-- retrive the lowest 2 customers based on the score
+select first_name , score from customers
+order by score asc limit 2;
 
 
+-- get the two most recent order
 
+select * from orders;
 
-
-
-
-
+select * from orders 
+order by order_date desc limit 2;
 
 
