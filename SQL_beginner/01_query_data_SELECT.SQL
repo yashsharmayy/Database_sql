@@ -185,7 +185,6 @@ INSERT INTO sales.ordersarchive VALUES
 
 
 
-
 select * from customers;
 
 -- retrive each customer name, country and score
