@@ -1,5 +1,5 @@
 -- "DATE AND TIME FUNCTIONS"
--- 'GETDATE()' : Retruns the current date and time at moment when the query is executed.
+-- 'NOW()' : Retruns the current date and time at moment when the query is executed.
 SELECT
 	ORDERID,
 	CREATIONTIME,
@@ -148,30 +148,75 @@ group by to_char( orderdate,'month' );
 -- show all orders that were placed during the month of february
 select *
 from orders
-where extract(month from orderdate)=2;
+where date_part('month',orderdate)=2;
+-- use date_part insted of extract
 
 
 
 
 
+-- " FORMATING AND CASTING"
+
+select creationtime, to_char(creationtime , 'dd') from orders;
+select creationtime, to_char(creationtime , 'ddd') from orders;
+select creationtime, to_char(creationtime , 'day') from orders;
+select creationtime, to_char(creationtime , 'mm') from orders;
+select creationtime, to_char(creationtime , 'month') from orders;
+
+
+-- show creationTime using the following format:
+-- day wed jan q1 2025 12:34:56 pm
+
+SELECT
+    TO_CHAR(
+        creationtime,
+        'FMDay Dy Mon "Q"Q YYYY HH12:MI:SS AM'
+    ) AS formatted_creationtime
+FROM orders;
 
 
 
+-- cast : convert a value in specific datatype
+
+SELECT  cast('235' as integer);
+select cast('2025-12-30' as date);
+select creationtime , cast(creationtime as date) from orders;
+
+
+-- interval
+
+select orderdate + interval '3 months' from orders;
+select orderdate - interval '10 days' from orders;
 
 
 
+-- Age() : diffrence between 2 dates
+
+select AGE('2026-12-30',creationtime) from orders;
+
+-- calculate the age of employees
+select * from employees;
+
+select firstname,birthdate, Age(now() , birthdate) from employees;
 
 
+-- Find the average shipping duration in days for each month
+select * from orders;
+
+select  to_char(orderdate,'month') ,  avg(age( shipdate ,orderdate )) as avgduration
+from orders
+group by to_char(orderdate,'month');
+
+-- find the number of days between each order and pervious order
 
 
+--"LAG": give the privious value
 
+select orderid , orderdate ,
+lag(orderdate) over (order by orderdate) from orders;
 
+--- now 
+select orderid , orderdate , lag(orderdate) over (order by orderdate) as priviousdate
+, age(orderdate , lag(orderdate) over (order by orderdate)) as timegap
+from orders;
 
-
-
-
-
-
-
-
-	
