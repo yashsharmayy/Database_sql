@@ -98,3 +98,66 @@ Comparison     | IS NULL        | = ''               | = ' '
 
 
 
+-- #1 DATA POLICY
+
+-- Only use NULLs and empty strings, but avoid blank spaces.
+-- use TRIM()
+WITH Orders AS (
+    SELECT 1 AS Id, 'A' AS Category
+    UNION
+    SELECT 2, NULL
+    UNION
+    SELECT 3, ''
+    UNION
+    SELECT 4, ' '
+)
+SELECT
+    *,
+    TRIM(category) AS Policy1
+FROM Orders;
+
+
+-- **#2 DATA POLICY**
+
+-- Only use NULLs and avoid using empty strings and blank spaces.
+
+WITH Orders AS (
+    SELECT 1 AS Id, 'A' AS Category
+    UNION
+    SELECT 2, NULL
+    UNION
+    SELECT 3, ''
+    UNION
+    SELECT 4, ' '
+)
+SELECT
+    *,
+    TRIM(category) AS Policy1,
+	 NULLIF(TRIM(CATEGORY),'') AS POLICY2
+FROM Orders;
+
+
+-- **#3 DATA POLICY**
+
+-- Use the default value 'unknown' and avoid using nulls, empty strings, and blank spaces.
+
+WITH Orders AS (
+    SELECT 1 AS Id, 'A' AS Category
+    UNION
+    SELECT 2, NULL
+    UNION
+    SELECT 3, ''
+    UNION
+    SELECT 4, ' '
+)
+SELECT
+    *,
+    TRIM(category) AS Policy1,
+	 NULLIF(TRIM(CATEGORY),'') AS POLICY2,
+	 coalesce(NULLIF(TRIM(CATEGORY),''),'unknown') as policy3
+	 
+FROM Orders;
+
+
+
+
